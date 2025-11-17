@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noble Islam - Where Faith Meets Integrity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 50%, #ffffff 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Navbar */
+        /* Navbar */
+nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: 95%;
+    max-width: 1400px;
+    padding: 15px 30px;
+
+    /* 🔹 Glassmorphism Core */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    /* 🔹 Subtle Glow and Shadow */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+/* Hover enhancement */
+nav:hover {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000000;
+}
+
+/* Logo Box */
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid #000000;
+}
+
+/* Fix logo image display */
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* 👈 fixes the image cut/crop issue */
+    border: none;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 16px;
+    position: relative;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+/* Underline only for links, not logo */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #000000;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #333333;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 20px 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .tagline {
+            font-size: 24px;
+            color: #666666;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #555555;
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* Chatbox */
+        .chatbox-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 50px auto;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .chatbox {
+            background: rgba(0, 0, 0, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .chatbox:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-display {
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 18px 25px;
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 50px;
+            color: #000000;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #000000;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .send-btn {
+            padding: 18px 35px;
+            background: #000000;
+            border: none;
+            border-radius: 50px;
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            background: #1a1a1a;
+        }
+
+        .suggestions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .suggestion-chip {
+            padding: 10px 20px;
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 20px;
+            color: #000000;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-chip:hover {
+            background: #000000;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666666;
+            font-size: 18px;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 0, 0, 0.03), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            border-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: #000000;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #000000;
+        }
+
+        .feature-card p {
+            color: #555555;
+            line-height: 1.8;
+        }
+
+        /* Steps */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover .step-number {
+            transform: scale(1.1);
+        }
+
+        .step h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #000000;
+        }
+
+        .step p {
+            color: #555555;
+            line-height: 1.6;
+        }
+
+        /* Verification Cards */
+        .verification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .verification-card {
+            background: #ffffff;
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .verification-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.12);
+        }
+
+        .verification-card h3 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #000000;
+        }
+
+        .verification-card h3 i {
+            color: #000000;
+            font-size: 32px;
+        }
+
+        .verification-card h4 {
+            color: #000000;
+        }
+
+        .verification-card p {
+            color: #555555;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .verification-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .verification-card li {
+            color: #555555;
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .verification-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #000000;
+            font-weight: 700;
+        }
+
+        /* Social Media Cards */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .social-card {
+            background: #ffffff;
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .social-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .social-card i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #000000;
+        }
+
+        .social-card h3 {
+            color: #000000;
+            margin-bottom: 10px;
+        }
+
+        .social-card p {
+            color: #555555;
+        }
+
+        /* Platform Cards */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .platform-card {
+            background: #ffffff;
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 50px;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            background: #000000;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .platform-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #000000;
+        }
+
+        .platform-card p {
+            color: #555555;
+        }
+
+        .platform-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .platform-card li {
+            color: #555555;
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .platform-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #000000;
+            font-weight: 700;
+        }
+
+        .platform-btn {
+            width: 100%;
+            padding: 18px;
+            background: #000000;
+            border: none;
+            border-radius: 15px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            background: #1a1a1a;
+        }
+
+        .platform-btn.secondary {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #000000;
+        }
+
+        .platform-btn.secondary:hover {
+            background: #f5f5f5;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 100px 20px;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 30px;
+            margin: 100px auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 20px 45px;
+            background: #000000;
+            border: none;
+            border-radius: 50px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            background: #1a1a1a;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h3 {
+            font-size: 32px;
+            margin: 60px 0 30px;
+            color: #000000;
+        }
+
+        .about-content p {
+            color: #555555;
+            line-height: 2;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #ffffff;
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #000000;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+            color: #000000;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #000000;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #000000;
+            color: #ffffff;
+            padding: 80px 20px 30px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #cccccc;
+            line-height: 2;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #ffffff;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999999;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero .tagline {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .features-grid,
+            .verification-grid,
+            .social-grid,
+            .platforms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                flex-direction: column;
+            }
+        }
+
+        /* Scroll animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav>
+    <div class="logo">
+        <div class="logo-icon">
+            <img src="noble.png" alt="Noble Islam Logo">
+        </div>
+        <!-- Removed empty <span> that was creating underline space -->
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#learning">Learning</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>The Noble Islam</h1>
+        <p class="tagline">Where Faith Meets Integrity</p>
+        <p>Authentic Islamic knowledge powered by AI. Verify content, learn from trusted sources, and access the world's most comprehensive Islamic library.</p>
+
+        <!-- Chatbox -->
+        <div class="chatbox-container">
+            <div class="chatbox">
+                <div class="chat-display" id="chatDisplay">
+                    <p style="color: #999999; text-align: center;">Ask me anything about Islam...</p>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type your question here...">
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i> Send
+                    </button>
+                </div>
+                <div class="suggestions">
+                    <div class="suggestion-chip" onclick="askQuestion('What are the pillars of Islam?')">What are the pillars of Islam?</div>
+                    <div class="suggestion-chip" onclick="askQuestion('How to perform Wudu?')">How to perform Wudu?</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Section -->
+    <section id="learning">
+        <h2 class="section-title scroll-reveal">How It Works</h2>
+        <p class="section-subtitle scroll-reveal">Learn, verify, and explore authentic Islamic knowledge with cutting-edge AI technology</p>
+
+        <div class="features-grid">
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI Chatbot</h3>
+                <p>Get instant answers to Islamic questions from our AI-powered chatbot trained on authentic sources.</p>
+            </div>
+
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Content Verification</h3>
+                <p>Verify Islamic content authenticity. Upload text, audio, images, or videos for instant verification.</p>
+            </div>
+
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Digital Library</h3>
+                <p>Access the world's largest authenticated Islamic library with tamper-proof blockchain technology.</p>
+            </div>
+
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>Multilingual Support</h3>
+                <p>Access Islamic knowledge in multiple languages, making learning accessible to Muslims worldwide.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 120px;">Getting Started</h2>
+        <div class="steps-container">
+            <div class="step scroll-reveal">
+                <div class="step-number">1</div>
+                <h3>Access the Chatbot</h3>
+                <p>Visit our website or download our mobile app to start asking questions</p>
+            </div>
+
+            <div class="step scroll-reveal">
+                <div class="step-number">2</div>
+                <h3>Ask Your Question</h3>
+                <p>Type your Islamic question or upload content for verification</p>
+            </div>
+
+            <div class="step scroll-reveal">
+                <div class="step-number">3</div>
+                <h3>Get Authentic Answers</h3>
+                <p>Receive verified answers from trusted Islamic sources instantly</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 120px;">Content Verification in Detail</h2>
+        <p class="section-subtitle">Our advanced verification system uses AI and blockchain technology to authenticate Islamic content across multiple formats</p>
+
+        <div class="verification-grid">
+            <div class="verification-card scroll-reveal">
+                <h3><i class="fas fa-file-alt"></i> Text Verification</h3>
+                <p>Upload or paste text content to verify against authentic Islamic sources. Our AI analyzes the content for accuracy, authenticity, and proper context.</p>
+                <h4 style="margin: 20px 0 15px;">Key Features:</h4>
+                <ul>
+                    <li>Hadith verification</li>
+                    <li>Quranic verse checking</li>
+                    <li>Fatwa authentication</li>
+                    <li>Source citation</li>
+                </ul>
+            </div>
+
+            <div class="verification-card scroll-reveal">
+                <h3><i class="fas fa-microphone"></i> Audio Verification</h3>
+                <p>Upload audio files of lectures, speeches, or recitations to verify their authenticity and check for any alterations or misattributions.</p>
+                <h4 style="margin: 20px 0 15px;">Key Features:</h4>
+                <ul>
+                    <li>Speech-to-text analysis</li>
+                    <li>Voice authentication</li>
+                    <li>Content verification</li>
+                    <li>Source validation</li>
+                </ul>
+            </div>
+
+            <div class="verification-card scroll-reveal">
+                <h3><i class="fas fa-image"></i> Image Verification</h3>
+                <p>Verify images containing Islamic text, quotes, or memes to ensure they accurately represent authentic teachings.</p>
+                <h4 style="margin: 20px 0 15px;">Key Features:</h4>
+                <ul>
+                    <li>OCR text extraction</li>
+                    <li>Quote verification</li>
+                    <li>Deepfake detection</li>
+                    <li>Context checking</li>
+                </ul>
+            </div>
+
+            <div class="verification-card scroll-reveal">
+                <h3><i class="fas fa-video"></i> Video Verification</h3>
+                <p>Upload videos to detect deepfakes, verify speaker identity, and authenticate the Islamic content being presented.</p>
+                <h4 style="margin: 20px 0 15px;">Key Features:</h4>
+                <ul>
+                    <li>Deepfake detection</li>
+                    <li>Speaker verification</li>
+                    <li>Content analysis</li>
+                    <li>Timestamp validation</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 120px;">Social Media Integration</h2>
+        <p class="section-subtitle">Access our AI chatbot directly through your favorite social platforms</p>
+
+        <div class="social-grid">
+            <div class="social-card scroll-reveal">
+                <i class="fab fa-whatsapp"></i>
+                <h3>WhatsApp Bot</h3>
+                <p>Message us on WhatsApp to get instant Islamic answers on the go</p>
+            </div>
+
+            <div class="social-card scroll-reveal">
+                <i class="fab fa-instagram"></i>
+                <h3>Instagram DM</h3>
+                <p>Send direct messages on Instagram for quick Islamic guidance</p>
+            </div>
+
+            <div class="social-card scroll-reveal">
+                <i class="fab fa-facebook-messenger"></i>
+                <h3>Facebook Messenger</h3>
+                <p>Chat with our bot on Facebook Messenger for authentic answers</p>
+            </div>
+
+            <div class="social-card scroll-reveal">
+                <i class="fab fa-twitter"></i>
+                <h3>Twitter/X Bot</h3>
+                <p>Mention us on Twitter for verified Islamic information</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools">
+        <h2 class="section-title scroll-reveal">Access Anywhere</h2>
+        <p class="section-subtitle scroll-reveal">Choose your preferred platform to connect with authentic Islamic knowledge</p>
+
+        <div class="platforms-grid">
+            <div class="platform-card scroll-reveal">
+                <span class="badge">Coming Soon</span>
+                <h3><i class="fas fa-mobile-alt"></i> Mobile Apps</h3>
+                <p>Access Islamic knowledge on the go with our Android and iOS apps</p>
+                <ul>
+                    <li>Offline access</li>
+                    <li>Push notifications</li>
+                    <li>Voice queries</li>
+                    <li>Content sync</li>
+                </ul>
+                <div style="display: flex; gap: 15px;">
+                    <button class="platform-btn secondary" style="flex: 1;">
+                        <i class="fab fa-android"></i> Android
+                    </button>
+                    <button class="platform-btn secondary" style="flex: 1;">
+                        <i class="fab fa-apple"></i> iOS
+                    </button>
+                </div>
+            </div>
+
+            <div class="platform-card scroll-reveal">
+                <span class="badge" style="background: #22c55e;">Available</span>
+                <h3><i class="fas fa-desktop"></i> Desktop Chatbot</h3>
+                <p>Full-featured desktop experience for in-depth learning and research</p>
+                <ul>
+                    <li>Advanced search</li>
+                    <li>Save conversations</li>
+                    <li>Multiple languages</li>
+                    <li>Export options</li>
+                </ul>
+                <button class="platform-btn">
+                    <i class="fas fa-rocket"></i> Launch Now
+                </button>
+            </div>
+
+            <div class="platform-card scroll-reveal">
+                <span class="badge">Coming Soon</span>
+                <h3><i class="fas fa-share-alt"></i> Social Media Bots</h3>
+                <p>Interact with our AI through your favorite social platforms</p>
+                <ul>
+                    <li>Instagram DM</li>
+                    <li>Facebook Messenger</li>
+                    <li>WhatsApp</li>
+                    <li>Twitter</li>
+                </ul>
+                <button class="platform-btn secondary">
+                    <i class="fas fa-bell"></i> Notify Me
+                </button>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 120px;">Platform Features</h2>
+        <p class="section-subtitle">Powerful features designed to enhance your Islamic learning experience</p>
+
+        <div class="features-grid">
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <h3>Offline Access</h3>
+                <p>Download content for offline access and continue learning without internet connection</p>
+            </div>
+
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>Secure & Private</h3>
+                <p>Your questions and searches remain private with end-to-end encryption</p>
+            </div>
+
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Advanced Search</h3>
+                <p>Search across Quran, Hadith, and Islamic literature with powerful filters</p>
+            </div>
+
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-bookmark"></i>
+                </div>
+                <h3>Save & Organize</h3>
+                <p>Bookmark important answers and organize them into custom collections</p>
+            </div>
+
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h3>Multi-language</h3>
+                <p>Switch between multiple languages including Arabic, English, Urdu, and more</p>
+            </div>
+
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-download"></i>
+                </div>
+                <h3>Export Options</h3>
+                <p>Export conversations, answers, and references in PDF or text format</p>
+            </div>
+        </div>
+
+        <div class="cta-section scroll-reveal">
+            <h2 class="section-title">Ready to Get Started?</h2>
+            <p class="section-subtitle">Download our apps or use the web platform to access authentic Islamic knowledge</p>
+            <div class="cta-buttons">
+                <a href="#" class="cta-button" style="background: rgba(0, 0, 0, 0.1); color: #000000;">
+                    <i class="fab fa-android"></i> Android App - Coming Soon
+                </a>
+                <a href="#" class="cta-button" style="background: rgba(0, 0, 0, 0.1); color: #000000;">
+                    <i class="fab fa-apple"></i> iOS App - Coming Soon
+                </a>
+                <a href="#" class="cta-button">
+                    <i class="fas fa-rocket"></i> Launch Chatbot
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title scroll-reveal">About Us</h2>
+        <p class="section-subtitle scroll-reveal">Dedicated to preserving and protecting authentic Islamic teachings in the digital age</p>
+
+        <div class="about-content scroll-reveal">
+            <h3>Our Mission</h3>
+            <p>The Noble Islam is an all-in-one Islamic Learning & Content Authentication platform designed to preserve and protect authentic Islamic teachings in the digital age.</p>
+            <p>We combat misinformation—fake or miscontextualized fatwas, deepfakes, and fabricated content—by verifying uploaded content against credible sources. Our platform offers multilingual access to the Quran, Hadiths, and Islamic literature, along with AI-powered tools.</p>
+            <p>We are building the world's largest digital Islamic library using blockchain for tamper-proof storage, making authentic Islamic knowledge accessible, trusted, and secure globally.</p>
+
+            <h3>Our Values</h3>
+        </div>
+
+        <div class="values-grid">
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3>Authenticity</h3>
+                <p>Every piece of information is verified against authentic Islamic sources and scholar consensus.</p>
+            </div>
+
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-universal-access"></i>
+                </div>
+                <h3>Accessibility</h3>
+                <p>Making Islamic knowledge accessible to Muslims worldwide, regardless of language or location.</p>
+            </div>
+
+            <div class="feature-card scroll-reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Innovation</h3>
+                <p>Leveraging cutting-edge AI technology to preserve and protect Islamic teachings.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title scroll-reveal">Send Us Feedback</h2>
+        <p class="section-subtitle scroll-reveal">We'd love to hear from you. Share your thoughts, suggestions, or questions.</p>
+
+        <div class="contact-form scroll-reveal">
+            <form>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Your message..."></textarea>
+                </div>
+                <button type="submit" class="platform-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>The Noble Islam</h3>
+                <p>An AI-powered Islamic platform dedicated to providing authentic, reliable, and easily accessible Islamic knowledge worldwide.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#learning">Learning</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#home">Chatbot</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-envelope"></i> info@thenobleislam.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 The Noble Islam. All rights reserved.</p>
+            <p style="margin-top: 10px; color: #ffffff;">Where Faith Meets Integrity</p>
+        </div>
+    </footer>
+
+    <script>
+        // Chatbot functionality
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const display = document.getElementById('chatDisplay');
+            const message = input.value.trim();
+
+            if (message) {
+                display.innerHTML += `
+                    <div style="margin-bottom: 15px; text-align: right;">
+                        <span style="background: #000000; color: #ffffff; padding: 10px 15px; border-radius: 15px; display: inline-block;">${message}</span>
+                    </div>
+                `;
+                input.value = '';
+
+                setTimeout(() => {
+                    display.innerHTML += `
+                        <div style="margin-bottom: 15px;">
+                            <span style="background: rgba(0, 0, 0, 0.05); color: #000000; padding: 10px 15px; border-radius: 15px; display: inline-block;">Thank you for your question. Our AI is processing your query...</span>
+                        </div>
+                    `;
+                    display.scrollTop = display.scrollHeight;
+                }, 1000);
+
+                display.scrollTop = display.scrollHeight;
+            }
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+
+        // Enter key support
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.backdropFilter = 'blur(30px)';
+                nav.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.12)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.backdropFilter = 'blur(20px)';
+                nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
